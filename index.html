@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task 7 — Dynamic Book List (Bootstrap)</title>
+
+  
+  <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="t7.css" />
+  
+</head>
+<body class="bg-light">
+  <header class="py-3 border-bottom bg-white">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <h1 class="h4 m-0">📚 Dynamic Book Gallery </h1>
+
+      <!-- Controls tool-bar -->
+      <div class="d-flex flex-wrap gap-2">
+        <button id="loadBtn" class="btn btn-primary">
+          Load Sample Data
+        </button>
+
+        <div class="input-group">
+          <span class="input-group-text">Search</span>
+          <input id="searchInput" type="search" class="form-control" placeholder="Title or Author" />
+        </div>
+
+        <select id="sortSelect" class="form-select">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price ↑</option>
+          <option value="price-desc">Price ↓</option>
+          <option value="rating-desc">Rating ↓</option>
+          <option value="rating-asc">Rating ↑</option>
+        </select>
+
+        <button class="btn btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#addForm">
+          + Add Book
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-4">
+    
+    <section id="addForm" class="collapse">
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Add a Book</h2>
+          <form id="bookForm" class="row g-3">
+            <div class="col-sm-6">
+              <label for="title" class="form-label">Title *</label>
+              <input id="title" class="form-control" type="text" required />
+            </div>
+            <div class="col-sm-6">
+              <label for="author" class="form-label">Author *</label>
+              <input id="author" class="form-control" type="text" required />
+            </div>
+            <div class="col-sm-4">
+              <label for="price" class="form-label">Price (₹) *</label>
+              <input id="price" class="form-control" type="number" min="0" step="0.01" required />
+            </div>
+            <div class="col-sm-4">
+              <label for="rating" class="form-label">Rating (0–5) *</label>
+              <input id="rating" class="form-control" type="number" min="0" max="5" step="0.1" required />
+            </div>
+            <div class="col-sm-4">
+              <label for="category" class="form-label">Category</label>
+              <input id="category" class="form-control" type="text" placeholder="e.g., Fiction" />
+            </div>
+            <div class="col-12">
+              <label for="cover" class="form-label">Cover URL (optional)</label>
+              <input id="cover" class="form-control" type="url" placeholder="https://…" />
+              <div class="form-text">If omitted, a colored SVG cover is generated automatically.</div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-success" type="submit">Save Book</button>
+              <button class="btn btn-outline-secondary" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+ 
+    <section aria-live="polite">
+      <div id="emptyState" class="alert alert-info d-none">
+        No books to display. Click <strong>Load Sample Data</strong> or add your own.
+      </div>
+
+      <div id="bookGrid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+  
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-top py-4 mt-4">
+    <div class="container small text-muted text-center">
+      © <span id="y"></span> Dynamic Book List — Task 7
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+  
+  <script src="t7.js" defer></script>
+</body>
+</html>
